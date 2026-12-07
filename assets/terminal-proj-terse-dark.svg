@@ -19,9 +19,9 @@
     <text x="318" y="20" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" fill="#8b9ab0">JavaScript</text>
 
     <!-- Title & right meta -->
-    <rect x="0" y="46" width="3.5" height="24" rx="1.5" fill="#fbbf24" />
-    <text x="20" y="63" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#e6edf3"><tspan fill="#fbbf24" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace">02/</tspan> Terse</text>
-    <text x="396" y="62" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" fill="#fb7185">UPD 2026-11 ↗</text>
+    <rect x="0" y="46" width="3.5" height="24" rx="1.5" fill="#38bdf8" />
+    <text x="20" y="63" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#e6edf3"><tspan fill="#38bdf8" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace">02/</tspan> Terse</text>
+    <text x="396" y="62" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" fill="#00f5a0">UPD 2026-11 ↗</text>
 
     <!-- Description lines -->
     <text x="20" y="92" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="13" fill="#8b9ab0">减少 AI Agent 开发中的重复样板，</text>
