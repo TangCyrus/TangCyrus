@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="284" height="38" viewBox="0 0 284 38" fill="none" role="img" aria-label="MAIL:// jinyangtang33@gmail.com">
-  <rect x="1" y="1" width="282" height="36" rx="9" fill="#ffffff" stroke="rgba(5, 150, 105, 0.30)" stroke-width="1.2" />
-  <rect x="1" y="9" width="3" height="20" rx="1.5" fill="#059669" />
-  <text x="18" y="23" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" font-weight="700" fill="#059669">MAIL://</text>
+  <rect x="1" y="1" width="282" height="36" rx="9" fill="#ffffff" stroke="rgba(217, 119, 6, 0.30)" stroke-width="1.2" />
+  <rect x="1" y="9" width="3" height="20" rx="1.5" fill="#d97706" />
+  <text x="18" y="23" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" font-weight="700" fill="#d97706">MAIL://</text>
   <text x="80" y="23" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" font-weight="600" fill="#0f172a">jinyangtang33@gmail.com</text>
   <text x="270" y="23" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" fill="#64748b">↗</text>
 </svg>
