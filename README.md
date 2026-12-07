@@ -126,7 +126,7 @@
 
 ```bash
 #!/usr/bin/env bash
-# Hello, I'm Cyrus (TangCyrus) — AI Agent & Full-Stack Software Engineer.
+# Hello, I'm Cyrus (TangCyrus) — Persian: Sun · AI Agent & Full-Stack Engineer.
 
 set -euo pipefail
 
@@ -138,7 +138,7 @@ readonly FOCUS=(
 )
 
 printf '%s\n' "${FOCUS[@]}"
-# 从一个具体的问题出发，把想法做出来，再持续打磨。
+# Weaving systems, code & light — 从一个具体的问题出发，把想法做出来，再持续打磨。
 ```
 
 ---
