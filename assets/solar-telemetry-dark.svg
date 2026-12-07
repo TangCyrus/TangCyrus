@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="304" viewBox="0 0 860 304" fill="none" role="img" aria-label="TangCyrus Solar Telemetry and Craft Disciplines">
+  <defs>
+    <linearGradient id="telBg" x1="0" y1="0" x2="860" y2="304" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#06080d" />
+      <stop offset="100%" stop-color="#0d121c" />
+    </linearGradient>
+    <radialGradient id="telGlow" cx="15%" cy="0%" r="60%">
+      <stop offset="0%" stop-color="#ffb830" stop-opacity="0.10" />
+      <stop offset="100%" stop-color="#ffb830" stop-opacity="0" />
+    </radialGradient>
+    <clipPath id="telFrame"><rect x="1" y="1" width="858" height="302" rx="16" /></clipPath>
+    <clipPath id="specClip"><rect x="36" y="152" width="788" height="6" rx="3" /></clipPath>
+  </defs>
+
+  <g clip-path="url(#telFrame)">
+    <rect width="860" height="304" fill="url(#telBg)" />
+    <rect width="860" height="304" fill="url(#telGlow)" />
+
+    <!-- Subtle Section Header -->
+    <text x="36" y="34" font-family="'JetBrains Mono', 'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" font-weight="600" letter-spacing="2" fill="#ffb830">✦  OBSERVATORY TELEMETRY &amp; CRAFT</text>
+    <text x="824" y="34" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" fill="#58657a">SYNCED · 2026-12-07 16:43 UTC+8</text>
+    <line x1="36" y1="46" x2="824" y2="46" stroke="#1c2433" stroke-width="1" />
+
+    <!-- 4 Live Metric Monoliths -->
+    
+    <rect x="36" y="62" width="18" height="2" rx="1" fill="#ffb830" />
+    <text x="36" y="80" font-family="'JetBrains Mono', 'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" letter-spacing="0.8" fill="#8896ab">01 · PUBLIC WORKS</text>
+    <text x="36" y="112" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="28" font-weight="800" fill="#f4f6fa">6</text>
+    <text x="36" y="128" font-family="'JetBrains Mono', 'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" fill="#58657a">repositories</text><line x1="222" y1="62" x2="222" y2="128" stroke="#1c2433" stroke-width="1" />
+    <rect x="234" y="62" width="18" height="2" rx="1" fill="#ff6b35" />
+    <text x="234" y="80" font-family="'JetBrains Mono', 'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" letter-spacing="0.8" fill="#8896ab">02 · ANNUAL ORBITS</text>
+    <text x="234" y="112" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="28" font-weight="800" fill="#f4f6fa">175</text>
+    <text x="234" y="128" font-family="'JetBrains Mono', 'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" fill="#58657a">contributions / 1y</text><line x1="420" y1="62" x2="420" y2="128" stroke="#1c2433" stroke-width="1" />
+    <rect x="432" y="62" width="18" height="2" rx="1" fill="#38bdf8" />
+    <text x="432" y="80" font-family="'JetBrains Mono', 'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" letter-spacing="0.8" fill="#8896ab">03 · CONSTELLATION</text>
+    <text x="432" y="112" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="28" font-weight="800" fill="#f4f6fa">34</text>
+    <text x="432" y="128" font-family="'JetBrains Mono', 'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" fill="#58657a">followers</text><line x1="618" y1="62" x2="618" y2="128" stroke="#1c2433" stroke-width="1" />
+    <rect x="630" y="62" width="18" height="2" rx="1" fill="#ffb830" />
+    <text x="630" y="80" font-family="'JetBrains Mono', 'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" letter-spacing="0.8" fill="#8896ab">04 · CODEBASE</text>
+    <text x="630" y="112" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="28" font-weight="800" fill="#f4f6fa">2.9 MB</text>
+    <text x="630" y="128" font-family="'JetBrains Mono', 'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" fill="#58657a">live github telemetry</text>
+
+    <!-- Woven Light Language Spectrum -->
+    <rect x="36" y="152" width="788" height="6" rx="3" fill="#111724" />
+    <g clip-path="url(#specClip)"><rect x="36.0" y="152" width="411.3" height="6" fill="#f2c94c" /><rect x="447.3" y="152" width="281.3" height="6" fill="#38bdf8" /><rect x="728.7" y="152" width="41.8" height="6" fill="#a78bfa" /><rect x="770.4" y="152" width="53.6" height="6" fill="#f97316" /></g>
+    <circle cx="40" cy="174" r="3.5" fill="#f2c94c" /><text x="50" y="178" font-family="'JetBrains Mono', 'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" fill="#8896ab">JavaScript  <tspan fill="#cbd5e1">52.2%</tspan></text><circle cx="238" cy="174" r="3.5" fill="#38bdf8" /><text x="248" y="178" font-family="'JetBrains Mono', 'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" fill="#8896ab">TypeScript  <tspan fill="#cbd5e1">35.7%</tspan></text><circle cx="436" cy="174" r="3.5" fill="#a78bfa" /><text x="446" y="178" font-family="'JetBrains Mono', 'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" fill="#8896ab">CSS  <tspan fill="#cbd5e1">5.3%</tspan></text><circle cx="634" cy="174" r="3.5" fill="#f97316" /><text x="644" y="178" font-family="'JetBrains Mono', 'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" fill="#8896ab">Python+  <tspan fill="#cbd5e1">6.8%</tspan></text>
+
+    <line x1="36" y1="194" x2="824" y2="194" stroke="#1c2433" stroke-width="1" />
+
+    <!-- 3 Craft Discipline Columns -->
+    
+    <text x="36" y="218" font-family="'JetBrains Mono', 'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" font-weight="700" letter-spacing="1.2" fill="#ffb830">I  //  AGENT INTELLIGENCE</text>
+    <text x="36" y="239" font-family="'JetBrains Mono', 'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" fill="#8896ab">· Source-Backed Code Graphs</text><text x="36" y="258" font-family="'JetBrains Mono', 'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" fill="#8896ab">· Dependency &amp; Impact Tracing</text><text x="36" y="277" font-family="'JetBrains Mono', 'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" fill="#8896ab">· DRY Agent Abstractions · MCP</text><line x1="286" y1="208" x2="286" y2="282" stroke="#1c2433" stroke-width="1" />
+    <text x="304" y="218" font-family="'JetBrains Mono', 'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" font-weight="700" letter-spacing="1.2" fill="#ff6b35">II  //  FULL-STACK SYSTEMS</text>
+    <text x="304" y="239" font-family="'JetBrains Mono', 'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" fill="#8896ab">· TypeScript · Vue 3 · Vite</text><text x="304" y="258" font-family="'JetBrains Mono', 'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" fill="#8896ab">· Python · FastAPI · SQLAlchemy</text><text x="304" y="277" font-family="'JetBrains Mono', 'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" fill="#8896ab">· PostgreSQL · Realtime APIs</text><line x1="554" y1="208" x2="554" y2="282" stroke="#1c2433" stroke-width="1" />
+    <text x="572" y="218" font-family="'JetBrains Mono', 'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" font-weight="700" letter-spacing="1.2" fill="#38bdf8">III  //  CRAFT &amp; AUTOMATION</text>
+    <text x="572" y="239" font-family="'JetBrains Mono', 'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" fill="#8896ab">· Browser Render Diagnostics</text><text x="572" y="258" font-family="'JetBrains Mono', 'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" fill="#8896ab">· Playwright E2E · Pytest QA</text><text x="572" y="277" font-family="'JetBrains Mono', 'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" fill="#8896ab">· Personal OS · CI Workflows</text>
+
+    <path d="M 14 24 L 14 14 L 24 14" stroke="rgba(255, 184, 48, 0.30)" stroke-width="1.2" fill="none" opacity="0.65" /><path d="M 836 14 L 846 14 L 846 24" stroke="rgba(255, 184, 48, 0.30)" stroke-width="1.2" fill="none" opacity="0.65" /><path d="M 14 280 L 14 290 L 24 290" stroke="rgba(255, 184, 48, 0.30)" stroke-width="1.2" fill="none" opacity="0.65" /><path d="M 836 290 L 846 290 L 846 280" stroke="rgba(255, 184, 48, 0.30)" stroke-width="1.2" fill="none" opacity="0.65" />
+  </g>
+  <rect x="1" y="1" width="858" height="302" rx="16" stroke="#1e2636" stroke-width="1.2" />
+</svg>

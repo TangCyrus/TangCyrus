@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="182" viewBox="0 0 420 182" fill="none" role="img" aria-label="Terse">
+  <defs>
+    <linearGradient id="wkBg" x1="0" y1="0" x2="420" y2="182" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#06080d" />
+      <stop offset="100%" stop-color="#0d121c" />
+    </linearGradient>
+    <radialGradient id="wkAura" cx="92%" cy="8%" r="55%">
+      <stop offset="0%" stop-color="#ffb830" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#ffb830" stop-opacity="0" />
+    </radialGradient>
+    <clipPath id="wkFrame"><rect x="1" y="1" width="418" height="180" rx="14" /></clipPath>
+  </defs>
+
+  <g clip-path="url(#wkFrame)">
+    <rect width="420" height="182" fill="url(#wkBg)" />
+    <rect width="420" height="182" fill="url(#wkAura)" />
+
+    <!-- Top Golden Hairline Accent -->
+    <rect x="24" y="1" width="44" height="2.2" rx="1" fill="#ffb830" />
+
+    <!-- Eyebrow & Primary Language -->
+    <text x="24" y="30" font-family="'JetBrains Mono', 'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" letter-spacing="1.2" fill="#ffb830">02  ·  AGENT ARCHITECTURE</text>
+    <circle cx="312" cy="26" r="3.5" fill="#f2c94c" />
+    <text x="322" y="30" font-family="'JetBrains Mono', 'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" fill="#8896ab">JavaScript</text>
+
+    <!-- Title & Live Meta -->
+    <text x="24" y="64" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f4f6fa">Terse</text>
+    <text x="396" y="62" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" fill="#8896ab">2026-11  <tspan fill="#ffb830">↗</tspan></text>
+
+    <!-- Hairline Separator -->
+    <line x1="24" y1="78" x2="396" y2="78" stroke="#1c2433" stroke-width="1" />
+
+    <!-- Editorial Chinese Description -->
+    <text x="24" y="102" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="13.5" fill="#cbd5e1">减少 AI Agent 开发中的重复样板，</text>
+    <text x="24" y="122" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="13.5" fill="#cbd5e1">提供可复用抽象、共享组件与 DRY 模式。</text>
+
+    <!-- Minimalist Capsule Tags -->
+    <rect x="24" y="138" width="106" height="22" rx="11" fill="#111724" stroke="#242e42" stroke-width="1" /><text x="77.0" y="153" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" fill="#8896ab">DRY Patterns</text><rect x="138" y="138" width="106" height="22" rx="11" fill="#111724" stroke="#242e42" stroke-width="1" /><text x="191.0" y="153" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" fill="#8896ab">Abstractions</text><rect x="252" y="138" width="85" height="22" rx="11" fill="#111724" stroke="#242e42" stroke-width="1" /><text x="294.5" y="153" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" fill="#8896ab">Agent SDK</text>
+
+    <path d="M 10 18 L 10 10 L 18 10" stroke="rgba(255, 184, 48, 0.30)" stroke-width="1.2" fill="none" opacity="0.65" /><path d="M 402 10 L 410 10 L 410 18" stroke="rgba(255, 184, 48, 0.30)" stroke-width="1.2" fill="none" opacity="0.65" /><path d="M 10 164 L 10 172 L 18 172" stroke="rgba(255, 184, 48, 0.30)" stroke-width="1.2" fill="none" opacity="0.65" /><path d="M 402 172 L 410 172 L 410 164" stroke="rgba(255, 184, 48, 0.30)" stroke-width="1.2" fill="none" opacity="0.65" />
+  </g>
+  <rect x="1" y="1" width="418" height="180" rx="14" stroke="#1e2636" stroke-width="1.2" />
+</svg>

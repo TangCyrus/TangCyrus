@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="238" height="38" viewBox="0 0 238 38" fill="none" role="img" aria-label="WORKS ALL REPOSITORIES">
+  <rect x="1" y="1" width="236" height="36" rx="19" fill="#ffffff" stroke="rgba(180, 83, 9, 0.28)" stroke-width="1.1" />
+  <text x="16" y="23" font-family="'JetBrains Mono', 'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" fill="#c26a06">✦</text>
+  <text x="30" y="23" font-family="'JetBrains Mono', 'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" font-weight="700" letter-spacing="1" fill="#c26a06">WORKS</text>
+  <line x1="76" y1="12" x2="76" y2="26" stroke="#e6dece" stroke-width="1" />
+  <text x="84" y="23" font-family="'JetBrains Mono', 'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" font-weight="500" fill="#12141a">ALL REPOSITORIES</text>
+  <text x="223" y="23" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" fill="#5d6473">↗</text>
+</svg>

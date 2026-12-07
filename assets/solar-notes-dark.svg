@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="84" viewBox="0 0 860 84" fill="none" role="img" aria-label="Web 开发札记">
+  <defs>
+    <linearGradient id="nbBg" x1="0" y1="0" x2="860" y2="84" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#06080d" />
+      <stop offset="100%" stop-color="#0d121c" />
+    </linearGradient>
+    <clipPath id="nbFrame"><rect x="1" y="1" width="858" height="82" rx="14" /></clipPath>
+  </defs>
+  <g clip-path="url(#nbFrame)">
+    <rect width="860" height="84" fill="url(#nbBg)" />
+    <rect x="1" y="22" width="3" height="40" rx="1.5" fill="#ffb830" />
+    <text x="26" y="34" font-family="'JetBrains Mono', 'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" letter-spacing="1.4" fill="#ffb830">05  ·  OPEN ENGINEERING NOTES</text>
+    <text x="26" y="60" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f4f6fa">Web 开发札记  <tspan font-family="'JetBrains Mono', 'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" font-weight="500" fill="#58657a">(TangCyrus/-)</tspan></text>
+    <text x="288" y="59" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="13" fill="#8896ab">通过具体场景、代码示例与真实排障验证，把 Web 开发的底层原理讲清楚。</text>
+    <text x="834" y="47" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" font-weight="600" fill="#ffb830">READ NOTES ↗</text>
+  </g>
+  <rect x="1" y="1" width="858" height="82" rx="14" stroke="#1e2636" stroke-width="1.2" />
+</svg>
