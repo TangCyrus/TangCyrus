@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="850" height="270" viewBox="0 0 850 270" fill="none" role="img" aria-label="TangCyrus Geek Terminal Banner">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="850" y2="270" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="100%" stop-color="#f1f5f9" />
+    </linearGradient>
+    <linearGradient id="titleGrad" x1="34" y1="88" x2="460" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#059669" />
+      <stop offset="55%" stop-color="#0284c7" />
+      <stop offset="100%" stop-color="#7c3aed" />
+    </linearGradient>
+    <linearGradient id="scanGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#059669" stop-opacity="0" />
+      <stop offset="50%" stop-color="#059669" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#059669" stop-opacity="0" />
+    </linearGradient>
+    <radialGradient id="orbGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#059669" stop-opacity="0.22" />
+      <stop offset="65%" stop-color="#7c3aed" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#059669" stop-opacity="0" />
+    </radialGradient>
+    <pattern id="dotGrid" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#cbd5e1" opacity="0.65" />
+    </pattern>
+    <pattern id="scanlines" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="1" fill="#000000" opacity="0.025" />
+    </pattern>
+    <clipPath id="frameClip">
+      <rect x="1" y="1" width="848" height="268" rx="14" />
+    </clipPath>
+    
+    <clipPath id="typeClip0">
+      <rect x="64" y="154" width="0" height="32">
+        <animate attributeName="width" values="0;0;489;489;0;0" keyTimes="0;0.0050;0.1278;0.2722;0.3194;1" dur="18.0s" repeatCount="indefinite" />
+      </rect>
+    </clipPath>
+    <clipPath id="typeClip1">
+      <rect x="64" y="154" width="0" height="32">
+        <animate attributeName="width" values="0;0;481;481;0;0" keyTimes="0;0.3333;0.4611;0.6056;0.6528;1" dur="18.0s" repeatCount="indefinite" />
+      </rect>
+    </clipPath>
+    <clipPath id="typeClip2">
+      <rect x="64" y="154" width="0" height="32">
+        <animate attributeName="width" values="0;0;481;481;0;0" keyTimes="0;0.6667;0.7944;0.9389;0.9861;1" dur="18.0s" repeatCount="indefinite" />
+      </rect>
+    </clipPath>
+  </defs>
+
+  <style>
+    @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0.12; } }
+    @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.86); } }
+    @keyframes slowSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes revSpin { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+    @keyframes beamMove { 0% { transform: translateX(-180px); } 100% { transform: translateX(920px); } }
+    @keyframes eqBar { 0%, 100% { transform: scaleY(0.35); } 50% { transform: scaleY(1); } }
+    .cursor-blink { animation: blink 0.9s infinite; }
+    .dot-pulse { transform-box: fill-box; transform-origin: center; animation: pulse 2.2s ease-in-out infinite; }
+    .ring-cw { transform-box: fill-box; transform-origin: center; animation: slowSpin 26s linear infinite; }
+    .ring-ccw { transform-box: fill-box; transform-origin: center; animation: revSpin 18s linear infinite; }
+    .beam { animation: beamMove 9s linear infinite; }
+    .eq1 { transform-box: fill-box; transform-origin: bottom; animation: eqBar 1.6s ease-in-out infinite; }
+    .eq2 { transform-box: fill-box; transform-origin: bottom; animation: eqBar 1.2s ease-in-out 0.25s infinite; }
+    .eq3 { transform-box: fill-box; transform-origin: bottom; animation: eqBar 1.9s ease-in-out 0.5s infinite; }
+    .eq4 { transform-box: fill-box; transform-origin: bottom; animation: eqBar 1.4s ease-in-out 0.15s infinite; }
+  </style>
+
+  <g clip-path="url(#frameClip)">
+    <rect width="850" height="270" fill="url(#bgGrad)" />
+    <rect width="850" height="270" fill="url(#dotGrid)" />
+    <circle cx="742" cy="142" r="108" fill="url(#orbGlow)" />
+    <rect class="beam" x="0" y="38" width="140" height="200" fill="url(#scanGrad)" />
+
+    <!-- Top Terminal Window Chrome -->
+    <rect x="0" y="0" width="850" height="38" fill="#e8eef5" />
+    <line x1="0" y1="38" x2="850" y2="38" stroke="#cbd5e1" stroke-width="1" />
+    <circle cx="22" cy="19" r="6" fill="#ff5f56" />
+    <circle cx="42" cy="19" r="6" fill="#ffbd2e" />
+    <circle cx="62" cy="19" r="6" fill="#27c93f" />
+    <text x="425" y="23" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" fill="#475569">TangCyrus@github — zsh — 108×28</text>
+
+    <!-- Live Status Pill -->
+    <rect x="676" y="8" width="158" height="22" rx="11" fill="rgba(5, 150, 105, 0.10)" stroke="rgba(5, 150, 105, 0.30)" stroke-width="1" />
+    <circle class="dot-pulse" cx="691" cy="19" r="4" fill="#059669" />
+    <text x="703" y="23" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" font-weight="600" fill="#059669">ONLINE · BUILDING</text>
+
+    <!-- Terminal Boot Command -->
+    <text x="34" y="68" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="13" fill="#059669">➜</text>
+    <text x="52" y="68" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="13" fill="#0284c7">~</text>
+    <text x="70" y="68" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="13" fill="#475569">./boot-profile.sh --user TangCyrus --mode ai-fullstack</text>
+
+    <!-- Main Identity Title -->
+    <text x="34" y="118" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="38" font-weight="800" letter-spacing="2" fill="url(#titleGrad)">TANGCYRUS</text>
+    <text x="292" y="114" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="15" font-weight="600" fill="#475569">// CyrusMi</text>
+
+    <!-- Role Tag -->
+    <rect x="34" y="129" width="206" height="22" rx="5" fill="#f1f5f9" stroke="rgba(5, 150, 105, 0.30)" stroke-width="1" />
+    <text x="45" y="144" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" font-weight="600" fill="#059669">[ AI AGENT · FULL-STACK ]</text>
+    <text x="254" y="144" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" fill="#475569">// WEB SYSTEMS · CODING AGENTS · TOOLING</text>
+
+    <!-- Animated Typewriter Command Row -->
+    <rect x="34" y="154" width="620" height="32" rx="6" fill="#ffffff" stroke="#d6e0ec" stroke-width="1" />
+    <text x="46" y="175" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="14" font-weight="700" fill="#059669">&gt;</text>
+
+    
+  <g clip-path="url(#typeClip0)" opacity="0">
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.0001;0.0020;0.3194;0.3322;1" dur="18.0s" repeatCount="indefinite" />
+    <text x="64" y="175" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="14" fill="#0f172a">Building source-backed tools for coding agents &amp; web apps</text>
+  </g>
+  <g clip-path="url(#typeClip1)" opacity="0">
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.3313;0.3333;0.6528;0.6656;1" dur="18.0s" repeatCount="indefinite" />
+    <text x="64" y="175" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="14" fill="#0f172a">Full-stack craft — TypeScript × Vue 3 × Python × FastAPI</text>
+  </g>
+  <g clip-path="url(#typeClip2)" opacity="0">
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.6647;0.6667;0.9861;0.9989;1" dur="18.0s" repeatCount="indefinite" />
+    <text x="64" y="175" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="14" fill="#0f172a">Turning everyday problems into clean, shippable software</text>
+  </g>
+
+    <rect class="cursor-blink" x="64" y="162" width="8" height="16" rx="1.5" fill="#059669">
+      <animate attributeName="x" values="64;555;555;64;64;547;547;64;64;547;547;64;64" keyTimes="0;0.1278;0.2722;0.3194;0.3333;0.4611;0.6056;0.6528;0.6667;0.7944;0.9389;0.9861;1" dur="18.0s" repeatCount="indefinite" />
+    </rect>
+
+    <!-- Quick Spec Strip -->
+    <text x="34" y="212" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" fill="#64748b">STACK:</text>
+    <text x="86" y="212" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" fill="#0f172a">TypeScript · JavaScript · Python · Vue 3 · FastAPI · AI Agents</text>
+
+    <!-- Right-side Animated Terminal HUD Emblem -->
+    <g transform="translate(742, 136)">
+      <circle class="ring-cw" cx="0" cy="0" r="62" stroke="rgba(5, 150, 105, 0.30)" stroke-width="1.2" stroke-dasharray="10 6 3 6" />
+      <circle class="ring-ccw" cx="0" cy="0" r="46" stroke="#7c3aed" stroke-opacity="0.65" stroke-width="1.4" stroke-dasharray="28 14 8 14" />
+      <polygon points="0,-30 26,-15 26,15 0,30 -26,15 -26,-15" fill="#ffffff" stroke="#059669" stroke-width="1.6" />
+      <text x="0" y="5" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" font-weight="700" fill="#059669">&lt;/&gt;</text>
+      <g transform="translate(-18, 42)">
+        <rect class="eq1" x="0" y="0" width="5" height="14" rx="2" fill="#059669" />
+        <rect class="eq2" x="10" y="0" width="5" height="14" rx="2" fill="#0284c7" />
+        <rect class="eq3" x="20" y="0" width="5" height="14" rx="2" fill="#7c3aed" />
+        <rect class="eq4" x="30" y="0" width="5" height="14" rx="2" fill="#059669" />
+      </g>
+    </g>
+
+    <!-- Tmux / Powerline Bottom Status Bar -->
+    <rect x="0" y="236" width="850" height="34" fill="#e2e8f0" />
+    <line x1="0" y1="236" x2="850" y2="236" stroke="#cbd5e1" stroke-width="1" />
+    <polygon points="0,236 86,236 98,253 86,270 0,270" fill="#059669" />
+    <text x="16" y="257" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" font-weight="800" fill="#ffffff">NORMAL</text>
+    <polygon points="94,236 184,236 196,253 184,270 94,270 106,253" fill="#f1f5f9" />
+    <text x="116" y="257" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" font-weight="600" fill="#0284c7">⎇ main</text>
+    <text x="212" y="257" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" fill="#475569">~/github/TangCyrus/README.md</text>
+    <text x="832" y="257" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" fill="#475569">UTF-8  │  LF  │  <tspan fill="#059669" font-weight="700">✓ READY</tspan></text>
+
+    <rect width="850" height="270" fill="url(#scanlines)" />
+  </g>
+  <rect x="1" y="1" width="848" height="268" rx="14" stroke="#cbd5e1" stroke-width="1.5" />
+</svg>

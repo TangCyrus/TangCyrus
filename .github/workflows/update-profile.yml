@@ -1,0 +1,71 @@
+name: Update Terminal Profile SVGs
+
+on:
+  schedule:
+    # Runs daily at 00:15 UTC (08:15 UTC+8), offset from profile-snake.yml (01:27 UTC)
+    - cron: "15 0 * * *"
+  push:
+    branches:
+      - main
+    paths:
+      - "scripts/generate_profile_svgs.py"
+      - ".github/workflows/update-profile.yml"
+  workflow_dispatch:
+    inputs:
+      accent:
+        description: "Terminal accent theme preset"
+        required: false
+        default: "emerald"
+        type: choice
+        options:
+          - emerald
+          - cyan
+          - amber
+          - violet
+
+permissions:
+  contents: write
+
+concurrency:
+  group: terminal-profile-svgs
+  cancel-in-progress: false
+
+jobs:
+  render-svgs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: main
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generate dark & light terminal SVGs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PROFILE_GITHUB_TOKEN: ${{ secrets.PROFILE_GITHUB_TOKEN }}
+          GITHUB_PROFILE_USER: ${{ github.repository_owner }}
+        run: |
+          ACCENT="${{ inputs.accent }}"
+          if [ -n "$ACCENT" ]; then
+            python3 scripts/generate_profile_svgs.py --out-dir assets --accent "$ACCENT"
+          else
+            python3 scripts/generate_profile_svgs.py --out-dir assets
+          fi
+
+      - name: Commit updated terminal SVGs if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/terminal-*.svg
+          if git diff --cached --quiet; then
+            echo "No terminal SVG changes detected."
+            exit 0
+          fi
+          git commit -m "chore(profile): sync terminal telemetry SVGs [skip ci]"
+          git push origin HEAD:main
