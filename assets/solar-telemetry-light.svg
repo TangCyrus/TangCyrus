@@ -18,7 +18,7 @@
 
     <!-- Subtle Section Header -->
     <text x="36" y="34" font-family="'JetBrains Mono', 'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" font-weight="600" letter-spacing="2" fill="#c26a06">✦  OBSERVATORY TELEMETRY &amp; CRAFT</text>
-    <text x="824" y="34" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" fill="#838a98">SYNCED · 2026-12-07 16:44 UTC+8</text>
+    <text x="824" y="34" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" fill="#838a98">SYNCED · 2026-12-08 18:51 UTC+8</text>
     <line x1="36" y1="46" x2="824" y2="46" stroke="#e6dece" stroke-width="1" />
 
     <!-- 4 Live Metric Monoliths -->
@@ -33,7 +33,7 @@
     <text x="234" y="128" font-family="'JetBrains Mono', 'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" fill="#838a98">contributions / 1y</text><line x1="420" y1="62" x2="420" y2="128" stroke="#e6dece" stroke-width="1" />
     <rect x="432" y="62" width="18" height="2" rx="1" fill="#0284c7" />
     <text x="432" y="80" font-family="'JetBrains Mono', 'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" letter-spacing="0.8" fill="#5d6473">03 · CONSTELLATION</text>
-    <text x="432" y="112" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="28" font-weight="800" fill="#12141a">34</text>
+    <text x="432" y="112" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="28" font-weight="800" fill="#12141a">36</text>
     <text x="432" y="128" font-family="'JetBrains Mono', 'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" fill="#838a98">followers</text><line x1="618" y1="62" x2="618" y2="128" stroke="#e6dece" stroke-width="1" />
     <rect x="630" y="62" width="18" height="2" rx="1" fill="#c26a06" />
     <text x="630" y="80" font-family="'JetBrains Mono', 'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" letter-spacing="0.8" fill="#5d6473">04 · CODEBASE</text>
@@ -42,8 +42,8 @@
 
     <!-- Woven Light Language Spectrum -->
     <rect x="36" y="152" width="788" height="6" rx="3" fill="#f6f2e8" />
-    <g clip-path="url(#specClip)"><rect x="36.0" y="152" width="411.3" height="6" fill="#f2c94c" /><rect x="447.3" y="152" width="281.3" height="6" fill="#38bdf8" /><rect x="728.7" y="152" width="41.8" height="6" fill="#a78bfa" /><rect x="770.4" y="152" width="53.6" height="6" fill="#f97316" /></g>
-    <circle cx="40" cy="174" r="3.5" fill="#f2c94c" /><text x="50" y="178" font-family="'JetBrains Mono', 'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" fill="#5d6473">JavaScript  <tspan fill="#333947">52.2%</tspan></text><circle cx="238" cy="174" r="3.5" fill="#38bdf8" /><text x="248" y="178" font-family="'JetBrains Mono', 'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" fill="#5d6473">TypeScript  <tspan fill="#333947">35.7%</tspan></text><circle cx="436" cy="174" r="3.5" fill="#a78bfa" /><text x="446" y="178" font-family="'JetBrains Mono', 'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" fill="#5d6473">CSS  <tspan fill="#333947">5.3%</tspan></text><circle cx="634" cy="174" r="3.5" fill="#f97316" /><text x="644" y="178" font-family="'JetBrains Mono', 'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" fill="#5d6473">Python+  <tspan fill="#333947">6.8%</tspan></text>
+    <g clip-path="url(#specClip)"><rect x="36.0" y="152" width="410.5" height="6" fill="#f2c94c" /><rect x="446.5" y="152" width="281.3" height="6" fill="#38bdf8" /><rect x="727.9" y="152" width="41.8" height="6" fill="#a78bfa" /><rect x="769.6" y="152" width="54.4" height="6" fill="#f97316" /></g>
+    <circle cx="40" cy="174" r="3.5" fill="#f2c94c" /><text x="50" y="178" font-family="'JetBrains Mono', 'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" fill="#5d6473">JavaScript  <tspan fill="#333947">52.1%</tspan></text><circle cx="238" cy="174" r="3.5" fill="#38bdf8" /><text x="248" y="178" font-family="'JetBrains Mono', 'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" fill="#5d6473">TypeScript  <tspan fill="#333947">35.7%</tspan></text><circle cx="436" cy="174" r="3.5" fill="#a78bfa" /><text x="446" y="178" font-family="'JetBrains Mono', 'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" fill="#5d6473">CSS  <tspan fill="#333947">5.3%</tspan></text><circle cx="634" cy="174" r="3.5" fill="#f97316" /><text x="644" y="178" font-family="'JetBrains Mono', 'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" fill="#5d6473">Python+  <tspan fill="#333947">6.9%</tspan></text>
 
     <line x1="36" y1="194" x2="824" y2="194" stroke="#e6dece" stroke-width="1" />
 
