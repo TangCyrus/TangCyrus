@@ -9,6 +9,7 @@ on:
       - main
     paths:
       - "scripts/generate_profile_svgs.py"
+      - "assets/rin/**"
       - ".github/workflows/update-profile.yml"
   workflow_dispatch:
     inputs:

@@ -1,149 +1,74 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="860" height="312" viewBox="0 0 860 312" fill="none" role="img" aria-label="Cyrus — SOLAR-C Celestial Observatory Banner">
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="252" viewBox="0 0 860 252" fill="none" role="img" aria-label="Cyrus — SOLAR-C">
   <defs>
-    <linearGradient id="heroBg" x1="0" y1="0" x2="860" y2="312" gradientUnits="userSpaceOnUse">
+    <linearGradient id="hBg" x1="0" y1="0" x2="860" y2="252" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#faf8f3" />
       <stop offset="100%" stop-color="#f2ece0" />
     </linearGradient>
-    <linearGradient id="wordmarkGrad" x1="44" y1="90" x2="360" y2="140" gradientUnits="userSpaceOnUse">
+    <linearGradient id="hWord" x1="48" y1="68" x2="360" y2="122" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#12141a" />
-      <stop offset="55%" stop-color="#c26a06" />
+      <stop offset="56%" stop-color="#c26a06" />
       <stop offset="100%" stop-color="#d94e1f" />
     </linearGradient>
-    <linearGradient id="sunGrad" x1="22" y1="26" x2="100" y2="114" gradientUnits="userSpaceOnUse">
+    <linearGradient id="hSun" x1="22" y1="26" x2="100" y2="114" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#c26a06" />
       <stop offset="56%" stop-color="#d94e1f" />
       <stop offset="100%" stop-color="#0284c7" />
     </linearGradient>
-    <linearGradient id="orbitGrad" x1="14" y1="98" x2="126" y2="42" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#0284c7" stop-opacity="0.16" />
-      <stop offset="50%" stop-color="#c26a06" stop-opacity="0.82" />
-      <stop offset="100%" stop-color="#d94e1f" stop-opacity="0.22" />
-    </linearGradient>
-    <linearGradient id="horizonStroke" x1="0" y1="0" x2="860" y2="0" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#c26a06" stop-opacity="0" />
-      <stop offset="48%" stop-color="#c26a06" stop-opacity="0.55" />
-      <stop offset="78%" stop-color="#d94e1f" stop-opacity="0.72" />
-      <stop offset="100%" stop-color="#c26a06" stop-opacity="0" />
-    </linearGradient>
-    <radialGradient id="eclipseAura" cx="50%" cy="50%" r="50%">
+    <radialGradient id="hAura" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#c26a06" stop-opacity="0.14" />
-      <stop offset="48%" stop-color="#d94e1f" stop-opacity="0.09" />
+      <stop offset="55%" stop-color="#d94e1f" stop-opacity="0.06" />
       <stop offset="100%" stop-color="#c26a06" stop-opacity="0" />
     </radialGradient>
-    <radialGradient id="horizonGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#c26a06" stop-opacity="0.18" />
-      <stop offset="100%" stop-color="#c26a06" stop-opacity="0" />
-    </radialGradient>
-    <clipPath id="heroFrame">
-      <rect x="1" y="1" width="858" height="310" rx="18" />
-    </clipPath>
-    
-    <clipPath id="hType0">
-      <rect x="56" y="190" width="0" height="30">
-        <animate attributeName="width" values="0;0;473;473;0;0" keyTimes="0;0.0050;0.1278;0.2722;0.3194;1" dur="18.0s" repeatCount="indefinite" />
-      </rect>
-    </clipPath>
-    <clipPath id="hType1">
-      <rect x="56" y="190" width="0" height="30">
-        <animate attributeName="width" values="0;0;496;496;0;0" keyTimes="0;0.3333;0.4611;0.6056;0.6528;1" dur="18.0s" repeatCount="indefinite" />
-      </rect>
-    </clipPath>
-    <clipPath id="hType2">
-      <rect x="56" y="190" width="0" height="30">
-        <animate attributeName="width" values="0;0;490;490;0;0" keyTimes="0;0.6667;0.7944;0.9389;0.9861;1" dur="18.0s" repeatCount="indefinite" />
-      </rect>
-    </clipPath>
+    <linearGradient id="hArc" x1="0" y1="0" x2="860" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#c26a06" stop-opacity="0" />
+      <stop offset="55%" stop-color="#c26a06" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#0284c7" stop-opacity="0" />
+    </linearGradient>
+    <clipPath id="hFrame"><rect x="1" y="1" width="858" height="250" rx="18" /></clipPath>
+    <clipPath id="ht0"><rect x="62" y="166" width="0" height="28"><animate attributeName="width" values="0;0;295;295;0;0" keyTimes="0;0.01;0.20;0.45;0.50;1" dur="12s" repeatCount="indefinite" /></rect></clipPath>
+    <clipPath id="ht1"><rect x="62" y="166" width="0" height="28"><animate attributeName="width" values="0;0;344;344;0;0" keyTimes="0;0.51;0.70;0.94;0.99;1" dur="12s" repeatCount="indefinite" /></rect></clipPath>
   </defs>
-
   <style>
-    @keyframes blinkNeedle { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0.12; } }
-    @keyframes astrolabeSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-    @keyframes starBreath { 0%, 100% { opacity: 1; transform: scale(1) rotate(0deg); } 50% { opacity: 0.76; transform: scale(0.88) rotate(11deg); } }
-    @keyframes softPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.42; } }
-    .needle { animation: blinkNeedle 0.95s infinite; }
-    .astrolabe { transform-box: fill-box; transform-origin: center; animation: astrolabeSpin 52s linear infinite; }
-    .star-flare { transform-box: fill-box; transform-origin: center; animation: starBreath 3.6s ease-in-out infinite; }
-    .pulse-soft { animation: softPulse 2.6s ease-in-out infinite; }
+    @keyframes spinA { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes starB { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.72; transform: scale(0.9); } }
+    @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0.12; } }
+    .astro { transform-box: fill-box; transform-origin: center; animation: spinA 56s linear infinite; }
+    .flare { transform-box: fill-box; transform-origin: center; animation: starB 3.8s ease-in-out infinite; }
+    .cur { animation: blink 1s infinite; }
   </style>
+  <g clip-path="url(#hFrame)">
+    <rect width="860" height="252" fill="url(#hBg)" />
+    <circle cx="696" cy="126" r="160" fill="url(#hAura)" />
+    <path d="M -30 236 Q 430 192 890 236" stroke="url(#hArc)" stroke-width="1.1" fill="none" />
 
-  <g clip-path="url(#heroFrame)">
-    <rect width="860" height="312" fill="url(#heroBg)" />
+    <!-- Minimal Gallery Identity -->
+    <text x="48" y="106" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="48" font-weight="800" letter-spacing="6" fill="url(#hWord)">C Y R U S</text>
+    <text x="50" y="138" font-family="'JetBrains Mono', 'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="13" letter-spacing="1.2" fill="#5d6473">AI Agent &amp; Full-Stack Software Engineer</text>
 
-    <!-- Ambient Eclipse Corona & Planetary Horizon Glow -->
-    <circle cx="694" cy="154" r="175" fill="url(#eclipseAura)" />
-    <ellipse cx="640" cy="300" rx="340" ry="70" fill="url(#horizonGlow)" />
-
-    <!-- Subtle Starfield -->
-    <circle cx="92" cy="62" r="1.1" fill="#c26a06" opacity="0.21" /><circle cx="178" cy="44" r="0.9" fill="#5d6473" opacity="0.14" /><circle cx="312" cy="56" r="1.2" fill="#5d6473" opacity="0.18" /><circle cx="438" cy="48" r="0.9" fill="#c26a06" opacity="0.13" /><circle cx="520" cy="82" r="1.3" fill="#5d6473" opacity="0.19" /><circle cx="566" cy="212" r="1.0" fill="#5d6473" opacity="0.15" /><circle cx="804" cy="62" r="1.2" fill="#c26a06" opacity="0.22" /><circle cx="822" cy="224" r="1.0" fill="#5d6473" opacity="0.17" /><circle cx="618" cy="52" r="0.9" fill="#5d6473" opacity="0.14" /><circle cx="44" cy="214" r="1.0" fill="#c26a06" opacity="0.14" /><circle cx="484" cy="240" r="1.1" fill="#5d6473" opacity="0.13" />
-
-    <!-- Sweeping Curved Celestial Horizon Arc -->
-    <path d="M -40 288 Q 430 228 900 288" stroke="url(#horizonStroke)" stroke-width="1.2" fill="none" />
-
-    <!-- Top Astronomical Meridian Ruler -->
-    <line x1="40" y1="22" x2="40" y2="25" stroke="#e1d8c7" stroke-width="1" /><line x1="60" y1="22" x2="60" y2="25" stroke="#e1d8c7" stroke-width="1" /><line x1="80" y1="22" x2="80" y2="28" stroke="#e1d8c7" stroke-width="1" /><line x1="100" y1="22" x2="100" y2="25" stroke="#e1d8c7" stroke-width="1" /><line x1="120" y1="22" x2="120" y2="25" stroke="#e1d8c7" stroke-width="1" /><line x1="140" y1="22" x2="140" y2="25" stroke="#e1d8c7" stroke-width="1" /><line x1="160" y1="22" x2="160" y2="28" stroke="#e1d8c7" stroke-width="1" /><line x1="180" y1="22" x2="180" y2="25" stroke="#e1d8c7" stroke-width="1" /><line x1="200" y1="22" x2="200" y2="25" stroke="#e1d8c7" stroke-width="1" /><line x1="220" y1="22" x2="220" y2="25" stroke="#e1d8c7" stroke-width="1" /><line x1="240" y1="22" x2="240" y2="28" stroke="#e1d8c7" stroke-width="1" /><line x1="260" y1="22" x2="260" y2="25" stroke="#e1d8c7" stroke-width="1" /><line x1="280" y1="22" x2="280" y2="25" stroke="#e1d8c7" stroke-width="1" /><line x1="300" y1="22" x2="300" y2="25" stroke="#e1d8c7" stroke-width="1" /><line x1="320" y1="22" x2="320" y2="28" stroke="#e1d8c7" stroke-width="1" /><line x1="340" y1="22" x2="340" y2="25" stroke="#e1d8c7" stroke-width="1" /><line x1="360" y1="22" x2="360" y2="25" stroke="#e1d8c7" stroke-width="1" /><line x1="380" y1="22" x2="380" y2="25" stroke="#e1d8c7" stroke-width="1" /><line x1="400" y1="22" x2="400" y2="28" stroke="#e1d8c7" stroke-width="1" /><line x1="420" y1="22" x2="420" y2="25" stroke="#e1d8c7" stroke-width="1" /><line x1="440" y1="22" x2="440" y2="25" stroke="#e1d8c7" stroke-width="1" /><line x1="460" y1="22" x2="460" y2="25" stroke="#e1d8c7" stroke-width="1" /><line x1="480" y1="22" x2="480" y2="28" stroke="#e1d8c7" stroke-width="1" /><line x1="500" y1="22" x2="500" y2="25" stroke="#e1d8c7" stroke-width="1" /><line x1="520" y1="22" x2="520" y2="25" stroke="#e1d8c7" stroke-width="1" /><line x1="540" y1="22" x2="540" y2="25" stroke="#e1d8c7" stroke-width="1" /><line x1="560" y1="22" x2="560" y2="28" stroke="#e1d8c7" stroke-width="1" /><line x1="580" y1="22" x2="580" y2="25" stroke="#e1d8c7" stroke-width="1" /><line x1="600" y1="22" x2="600" y2="25" stroke="#e1d8c7" stroke-width="1" /><line x1="620" y1="22" x2="620" y2="25" stroke="#e1d8c7" stroke-width="1" /><line x1="640" y1="22" x2="640" y2="28" stroke="#e1d8c7" stroke-width="1" /><line x1="660" y1="22" x2="660" y2="25" stroke="#e1d8c7" stroke-width="1" /><line x1="680" y1="22" x2="680" y2="25" stroke="#e1d8c7" stroke-width="1" /><line x1="700" y1="22" x2="700" y2="25" stroke="#e1d8c7" stroke-width="1" /><line x1="720" y1="22" x2="720" y2="28" stroke="#e1d8c7" stroke-width="1" /><line x1="740" y1="22" x2="740" y2="25" stroke="#e1d8c7" stroke-width="1" /><line x1="760" y1="22" x2="760" y2="25" stroke="#e1d8c7" stroke-width="1" /><line x1="780" y1="22" x2="780" y2="25" stroke="#e1d8c7" stroke-width="1" /><line x1="800" y1="22" x2="800" y2="28" stroke="#e1d8c7" stroke-width="1" /><line x1="820" y1="22" x2="820" y2="25" stroke="#e1d8c7" stroke-width="1" />
-    <text x="44" y="38" font-family="'JetBrains Mono', 'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" letter-spacing="1.5" fill="#838a98">00° E  ·  HELIOS OBSERVATORY</text>
-    <text x="816" y="38" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" letter-spacing="1.2" fill="#c26a06"><tspan class="pulse-soft">●</tspan>  SOLAR-C  ·  ONLINE</text>
-    <line x1="44" y1="48" x2="540" y2="48" stroke="#e6dece" stroke-width="1" />
-
-    <!-- Left Editorial Identity Stack -->
-    <text x="44" y="84" font-family="'JetBrains Mono', 'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" font-weight="600" letter-spacing="2.4" fill="#c26a06">✦  PERSIAN: KŪRUSH · THE SUN</text>
-
-    <!-- Monumental Spaced Wordmark -->
-    <text x="42" y="138" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="46" font-weight="800" letter-spacing="5" fill="url(#wordmarkGrad)">C Y R U S</text>
-
-    <!-- Architectural Handle & Role -->
-    <text x="44" y="168" font-family="'JetBrains Mono', 'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12.5" letter-spacing="1.4" fill="#5d6473">TANGCYRUS  //  CYRUSMI   <tspan fill="#c26a06">·</tspan>   <tspan fill="#333947">AI Agent &amp; Full-Stack Software Engineer</tspan></text>
-
-    <!-- Minimalist Woven-Light Typewriter Strip (Zero Terminal Chrome!) -->
-    <line x1="44" y1="194" x2="44" y2="216" stroke="#c26a06" stroke-width="2.5" stroke-linecap="round" />
-    
-    <g clip-path="url(#hType0)" opacity="0">
-      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.0001;0.0020;0.3194;0.3322;1" dur="18.0s" repeatCount="indefinite" />
-      <text x="56" y="210" font-family="'JetBrains Mono', 'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="13.5" fill="#333947">Weaving code, agents &amp; systems like sunlight on brocade</text>
+    <line x1="50" y1="170" x2="50" y2="190" stroke="#c26a06" stroke-width="2.4" stroke-linecap="round" />
+    <g clip-path="url(#ht0)" opacity="0">
+      <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.01;0.49;0.50;1" dur="12s" repeatCount="indefinite" />
+      <text x="62" y="185" font-family="'JetBrains Mono', 'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="13" fill="#333947">Building CodeTrail, Terse &amp; Hygieia</text>
     </g>
-    <g clip-path="url(#hType1)" opacity="0">
-      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.3313;0.3333;0.6528;0.6656;1" dur="18.0s" repeatCount="indefinite" />
-      <text x="56" y="210" font-family="'JetBrains Mono', 'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="13.5" fill="#333947">Crafting CodeTrail, Terse &amp; Hygieia — precision in motion</text>
+    <g clip-path="url(#ht1)" opacity="0">
+      <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.50;0.51;0.99;1" dur="12s" repeatCount="indefinite" />
+      <text x="62" y="185" font-family="'JetBrains Mono', 'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="13" fill="#333947">Stay lucid. Keep weaving systems &amp; light.</text>
     </g>
-    <g clip-path="url(#hType2)" opacity="0">
-      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.6647;0.6667;0.9861;0.9989;1" dur="18.0s" repeatCount="indefinite" />
-      <text x="56" y="210" font-family="'JetBrains Mono', 'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="13.5" fill="#333947">From one real problem, build cleanly and refine endlessly</text>
-    </g>
-    <rect class="needle" x="56" y="197" width="2.5" height="16" rx="1" fill="#c26a06">
-      <animate attributeName="x" values="56;531;531;56;56;554;554;56;56;548;548;56;56" keyTimes="0;0.1278;0.2722;0.3194;0.3333;0.4611;0.6056;0.6528;0.6667;0.7944;0.9389;0.9861;1" dur="18.0s" repeatCount="indefinite" />
+    <rect class="cur" x="62" y="173" width="2.2" height="15" rx="1" fill="#c26a06">
+      <animate attributeName="x" values="62;357;357;62;62;406;406;62" keyTimes="0;0.20;0.45;0.50;0.51;0.70;0.94;1" dur="12s" repeatCount="indefinite" />
     </rect>
 
-    <!-- Right Sculptural SOLAR-C Eclipse Totem + Concentric Astrolabe -->
-    <g transform="translate(612, 72) scale(1.18)">
-      <!-- Rotating degree astrolabe -->
-      <g class="astrolabe">
-        <circle cx="70" cy="70" r="76" stroke="rgba(180, 83, 9, 0.28)" stroke-width="0.9" stroke-dasharray="14 8 3 8" />
-        <line x1="138.0" y1="70.0" x2="145.5" y2="70.0" stroke="#c26a06" stroke-width="1.3" opacity="0.62" /><line x1="139.9" y1="82.3" x2="144.4" y2="83.1" stroke="#c26a06" stroke-width="0.7" opacity="0.28" /><line x1="136.7" y1="94.3" x2="140.9" y2="95.8" stroke="#c26a06" stroke-width="0.7" opacity="0.28" /><line x1="128.9" y1="104.0" x2="135.4" y2="107.8" stroke="#c26a06" stroke-width="1.3" opacity="0.62" /><line x1="124.4" y1="115.6" x2="127.8" y2="118.5" stroke="#c26a06" stroke-width="0.7" opacity="0.28" /><line x1="115.6" y1="124.4" x2="118.5" y2="127.8" stroke="#c26a06" stroke-width="0.7" opacity="0.28" /><line x1="104.0" y1="128.9" x2="107.8" y2="135.4" stroke="#c26a06" stroke-width="1.3" opacity="0.62" /><line x1="94.3" y1="136.7" x2="95.8" y2="140.9" stroke="#c26a06" stroke-width="0.7" opacity="0.28" /><line x1="82.3" y1="139.9" x2="83.1" y2="144.4" stroke="#c26a06" stroke-width="0.7" opacity="0.28" /><line x1="70.0" y1="138.0" x2="70.0" y2="145.5" stroke="#c26a06" stroke-width="1.3" opacity="0.62" /><line x1="57.7" y1="139.9" x2="56.9" y2="144.4" stroke="#c26a06" stroke-width="0.7" opacity="0.28" /><line x1="45.7" y1="136.7" x2="44.2" y2="140.9" stroke="#c26a06" stroke-width="0.7" opacity="0.28" /><line x1="36.0" y1="128.9" x2="32.3" y2="135.4" stroke="#c26a06" stroke-width="1.3" opacity="0.62" /><line x1="24.4" y1="124.4" x2="21.5" y2="127.8" stroke="#c26a06" stroke-width="0.7" opacity="0.28" /><line x1="15.6" y1="115.6" x2="12.2" y2="118.5" stroke="#c26a06" stroke-width="0.7" opacity="0.28" /><line x1="11.1" y1="104.0" x2="4.6" y2="107.8" stroke="#c26a06" stroke-width="1.3" opacity="0.62" /><line x1="3.3" y1="94.3" x2="-0.9" y2="95.8" stroke="#c26a06" stroke-width="0.7" opacity="0.28" /><line x1="0.1" y1="82.3" x2="-4.4" y2="83.1" stroke="#c26a06" stroke-width="0.7" opacity="0.28" /><line x1="2.0" y1="70.0" x2="-5.5" y2="70.0" stroke="#c26a06" stroke-width="1.3" opacity="0.62" /><line x1="0.1" y1="57.7" x2="-4.4" y2="56.9" stroke="#c26a06" stroke-width="0.7" opacity="0.28" /><line x1="3.3" y1="45.7" x2="-0.9" y2="44.2" stroke="#c26a06" stroke-width="0.7" opacity="0.28" /><line x1="11.1" y1="36.0" x2="4.6" y2="32.2" stroke="#c26a06" stroke-width="1.3" opacity="0.62" /><line x1="15.6" y1="24.4" x2="12.2" y2="21.5" stroke="#c26a06" stroke-width="0.7" opacity="0.28" /><line x1="24.4" y1="15.6" x2="21.5" y2="12.2" stroke="#c26a06" stroke-width="0.7" opacity="0.28" /><line x1="36.0" y1="11.1" x2="32.2" y2="4.6" stroke="#c26a06" stroke-width="1.3" opacity="0.62" /><line x1="45.7" y1="3.3" x2="44.2" y2="-0.9" stroke="#c26a06" stroke-width="0.7" opacity="0.28" /><line x1="57.7" y1="0.1" x2="56.9" y2="-4.4" stroke="#c26a06" stroke-width="0.7" opacity="0.28" /><line x1="70.0" y1="2.0" x2="70.0" y2="-5.5" stroke="#c26a06" stroke-width="1.3" opacity="0.62" /><line x1="82.3" y1="0.1" x2="83.1" y2="-4.4" stroke="#c26a06" stroke-width="0.7" opacity="0.28" /><line x1="94.3" y1="3.3" x2="95.8" y2="-0.9" stroke="#c26a06" stroke-width="0.7" opacity="0.28" /><line x1="104.0" y1="11.1" x2="107.8" y2="4.6" stroke="#c26a06" stroke-width="1.3" opacity="0.62" /><line x1="115.6" y1="15.6" x2="118.5" y2="12.2" stroke="#c26a06" stroke-width="0.7" opacity="0.28" /><line x1="124.4" y1="24.4" x2="127.8" y2="21.5" stroke="#c26a06" stroke-width="0.7" opacity="0.28" /><line x1="128.9" y1="36.0" x2="135.4" y2="32.2" stroke="#c26a06" stroke-width="1.3" opacity="0.62" /><line x1="136.7" y1="45.7" x2="140.9" y2="44.2" stroke="#c26a06" stroke-width="0.7" opacity="0.28" /><line x1="139.9" y1="57.7" x2="144.4" y2="56.9" stroke="#c26a06" stroke-width="0.7" opacity="0.28" />
-      </g>
-      <!-- Secondary fine orbital ring -->
-      <circle cx="70" cy="70" r="61" stroke="#e6dece" stroke-width="0.9" />
-      <!-- Woven Brocade Light Orbits -->
-      <ellipse cx="70" cy="70" rx="58" ry="19" transform="rotate(-28 70 70)" stroke="url(#orbitGrad)" stroke-width="1.6" />
-      <ellipse cx="70" cy="70" rx="53" ry="15" transform="rotate(20 70 70)" stroke="#0284c7" stroke-opacity="0.32" stroke-width="1.1" stroke-dasharray="4 5" />
-      <!-- Sculptural Eclipse Crescent (Cyrus = Sun) -->
-      <path d="M 92.78 35.09 A 44 44 0 1 0 92.78 104.91 A 36 36 0 1 1 92.78 35.09 Z" fill="url(#sunGrad)" />
-      <!-- Inner Brocade Filament -->
-      <path d="M 52 38 A 34 34 0 0 0 52 102" stroke="#faf8f3" stroke-opacity="0.46" stroke-width="1.8" stroke-linecap="round" />
-      <!-- Shimmering 4-Point Diamond Ring Star -->
-      <g class="star-flare">
+    <!-- Right Sculptural SOLAR-C Totem -->
+    <g transform="translate(618, 48) scale(1.12)">
+      <circle class="astro" cx="70" cy="70" r="74" stroke="#c26a06" stroke-opacity="0.28" stroke-width="0.9" stroke-dasharray="14 8 3 8" />
+      <ellipse cx="70" cy="70" rx="58" ry="19" transform="rotate(-28 70 70)" stroke="#c26a06" stroke-opacity="0.6" stroke-width="1.4" />
+      <path d="M 92.78 35.09 A 44 44 0 1 0 92.78 104.91 A 36 36 0 1 1 92.78 35.09 Z" fill="url(#hSun)" />
+      <g class="flare">
         <path d="M 93.00 18.00 L 96.60 31.90 L 110.50 35.50 L 96.60 39.10 L 93.00 53.00 L 89.40 39.10 L 75.50 35.50 L 89.40 31.90 Z" fill="#c26a06" />
-        <circle cx="93.0" cy="35.5" r="3.6" fill="#faf8f3" />
-        <circle cx="93.0" cy="35.5" r="1.9" fill="#c26a06" />
+        <circle cx="93.0" cy="35.5" r="3.4" fill="#faf8f3" />
+        <circle cx="93.0" cy="35.5" r="1.8" fill="#c26a06" />
       </g>
-      <path class="pulse-soft" d="M 112.00 46.20 L 113.30 50.70 L 117.80 52.00 L 113.30 53.30 L 112.00 57.80 L 110.70 53.30 L 106.20 52.00 L 110.70 50.70 Z" fill="#d94e1f" opacity="0.90" />
     </g>
-
-    <!-- Bottom Precision Coordinate Bar -->
-    <line x1="44" y1="268" x2="816" y2="268" stroke="#e6dece" stroke-width="1" />
-    <text x="44" y="290" font-family="'JetBrains Mono', 'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" letter-spacing="1.2" fill="#838a98">UTC+8  ·  AI AGENT &amp; WEB ARCHITECTURE</text>
-    <text x="816" y="290" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" letter-spacing="1.4" fill="#5d6473">WEAVING SYSTEMS &amp; LIGHT  <tspan fill="#c26a06">✦</tspan></text>
-
-    <path d="M 14 26 L 14 14 L 26 14" stroke="#c26a06" stroke-width="1.2" fill="none" opacity="0.65" /><path d="M 834 14 L 846 14 L 846 26" stroke="#c26a06" stroke-width="1.2" fill="none" opacity="0.65" /><path d="M 14 286 L 14 298 L 26 298" stroke="#c26a06" stroke-width="1.2" fill="none" opacity="0.65" /><path d="M 834 298 L 846 298 L 846 286" stroke="#c26a06" stroke-width="1.2" fill="none" opacity="0.65" />
   </g>
-  <rect x="1" y="1" width="858" height="310" rx="18" stroke="#e1d8c7" stroke-width="1.2" />
+  <rect x="1" y="1" width="858" height="250" rx="18" stroke="#e1d8c7" stroke-width="1.2" />
 </svg>

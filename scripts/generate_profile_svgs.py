@@ -9,6 +9,7 @@ totem with dark/light editorial parity and daily live GitHub telemetry sync.
 from __future__ import annotations
 
 import argparse
+import base64
 import datetime as dt
 import html
 import json
@@ -30,9 +31,8 @@ PROFILE_CONFIG: dict[str, Any] = {
     "eyebrow": "PERSIAN: KŪRUSH · THE SUN",
     "role": "AI Agent & Full-Stack Software Engineer",
     "slogans": [
-        "Weaving code, agents & systems like sunlight on brocade",
-        "Crafting CodeTrail, Terse & Hygieia — precision in motion",
-        "From one real problem, build cleanly and refine endlessly",
+        "Building CodeTrail, Terse & Hygieia",
+        "Stay lucid. Keep weaving systems & light.",
     ],
     "disciplines": [
         {
@@ -109,6 +109,7 @@ PROFILE_CONFIG: dict[str, Any] = {
         "desc": "通过具体场景、代码示例与真实排障验证，把 Web 开发的底层原理讲清楚。",
     },
     "nav_pills": [
+        {"slug": "os", "prefix": "OS", "label": "tangcyrus.github.io", "width": 236},
         {"slug": "x", "prefix": "X", "label": "@CyrusTangcyrus", "width": 204},
         {"slug": "gmail", "prefix": "MAIL", "label": "jinyangtang33@gmail.com", "width": 286},
         {"slug": "repos", "prefix": "WORKS", "label": "ALL REPOSITORIES", "width": 238},
@@ -457,219 +458,173 @@ def fetch_github_stats(username: str, token: str | None) -> dict[str, Any]:
 # ==============================================================================
 # EXHIBIT 01 // SOLAR HORIZON MONOLITH HERO (860 x 312)
 # ==============================================================================
+def load_rin_sprites(out_dir: Path) -> dict[str, str]:
+    """Load pre-sized transparent Rin PNG sprites as inline data URIs (stdlib only)."""
+    rin_dir = out_dir / "rin"
+    sprites: dict[str, str] = {}
+    for name in ("mascot", "code", "calm", "done", "lurk"):
+        p = rin_dir / f"{name}.png"
+        if p.exists():
+            encoded = base64.b64encode(p.read_bytes()).decode("ascii")
+            sprites[name] = f"data:image/png;base64,{encoded}"
+        else:
+            sprites[name] = ""
+    return sprites
+
+
 def render_hero_svg(mode: str, config: dict[str, Any]) -> str:
     c = get_pal(mode, config["palette"])
-    crescent_d, flare_d, mini_flare_d = build_solar_c_geometry()
-    slogans = [str(s) for s in config["slogans"][:3]]
-    while len(slogans) < 3:
+    crescent_d, flare_d, _ = build_solar_c_geometry()
+    slogans = [str(s) for s in config["slogans"][:2]]
+    while len(slogans) < 2:
         slogans.append(slogans[-1])
 
-    # Subtle ambient starfield coordinates
-    stars_coords = [
-        (92, 62, 1.1, 0.38), (178, 44, 0.9, 0.25), (312, 56, 1.2, 0.32),
-        (438, 48, 0.9, 0.24), (520, 82, 1.3, 0.35), (566, 212, 1.0, 0.28),
-        (804, 62, 1.2, 0.40), (822, 224, 1.0, 0.30), (618, 52, 0.9, 0.26),
-        (44, 214, 1.0, 0.26), (484, 240, 1.1, 0.24),
-    ]
-    starfield = "".join(
-        f'<circle cx="{x}" cy="{y}" r="{r}" fill="{c["accent"] if i % 3 == 0 else c["text_muted"]}" opacity="{op if mode == "dark" else op * 0.55:.2f}" />'
-        for i, (x, y, r, op) in enumerate(stars_coords)
-    )
+    w0 = min(460, max(160, measure_text_px(slogans[0], 8.2) + 8))
+    w1 = min(460, max(160, measure_text_px(slogans[1], 8.2) + 8))
+    text_x = 62
 
-    # Astronomical degree ticks around the SOLAR-C astrolabe
-    ticks: list[str] = []
-    for deg in range(0, 360, 10):
-        rad = math.radians(deg)
-        r1 = 68.0 if deg % 30 == 0 else 71.0
-        r2 = 75.5
-        x1, y1 = 70.0 + r1 * math.cos(rad), 70.0 + r1 * math.sin(rad)
-        x2, y2 = 70.0 + r2 * math.cos(rad), 70.0 + r2 * math.sin(rad)
-        sw = "1.3" if deg % 30 == 0 else "0.7"
-        op = "0.62" if deg % 30 == 0 else "0.28"
-        ticks.append(
-            f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="{c["accent"]}" stroke-width="{sw}" opacity="{op}" />'
-        )
-
-    # Synchronized typewriter reveal (18s loop, floating editorial strip with golden needle)
-    total_dur = 18.0
-    text_x = 56
-    max_w = 512
-    clip_defs: list[str] = []
-    slogan_nodes: list[str] = []
-    cursor_x_vals: list[str] = []
-    cursor_key_times: list[str] = []
-
-    for idx, line in enumerate(slogans):
-        width = min(max_w, max(120, measure_text_px(line) + 8))
-        t0 = idx * 6.0 / total_dur
-        t_type_end = (idx * 6.0 + 2.3) / total_dur
-        t_hold_end = (idx * 6.0 + 4.9) / total_dur
-        t_erase_end = (idx * 6.0 + 5.75) / total_dur
-        t_next = ((idx + 1) * 6.0 - 0.02) / total_dur
-
-        w_vals = f"0;0;{width};{width};0;0"
-        w_times = (
-            f"0;{t0:.4f};{t_type_end:.4f};{t_hold_end:.4f};{t_erase_end:.4f};1"
-            if idx > 0
-            else f"0;0.0050;{t_type_end:.4f};{t_hold_end:.4f};{t_erase_end:.4f};1"
-        )
-        clip_defs.append(
-            f"""
-    <clipPath id="hType{idx}">
-      <rect x="{text_x}" y="190" width="0" height="30">
-        <animate attributeName="width" values="{w_vals}" keyTimes="{w_times}" dur="{total_dur:.1f}s" repeatCount="indefinite" />
-      </rect>
-    </clipPath>"""
-        )
-
-        op_vals = "0;0;1;1;0;0"
-        op_times = (
-            f"0;{max(0.0, t0 - 0.002):.4f};{t0:.4f};{t_erase_end:.4f};{min(1.0, t_next):.4f};1"
-            if idx > 0
-            else f"0;0.0001;0.0020;{t_erase_end:.4f};{t_next:.4f};1"
-        )
-        slogan_nodes.append(
-            f"""
-    <g clip-path="url(#hType{idx})" opacity="0">
-      <animate attributeName="opacity" values="{op_vals}" keyTimes="{op_times}" dur="{total_dur:.1f}s" repeatCount="indefinite" />
-      <text x="{text_x}" y="210" font-family="{FONT_MONO}" font-size="13.5" fill="{c['text_soft']}">{esc(line)}</text>
-    </g>"""
-        )
-        cursor_key_times.extend(
-            ["0" if idx == 0 else f"{t0:.4f}", f"{t_type_end:.4f}", f"{t_hold_end:.4f}", f"{t_erase_end:.4f}"]
-        )
-        cursor_x_vals.extend([str(text_x), str(text_x + width + 2), str(text_x + width + 2), str(text_x)])
-
-    cursor_key_times.append("1")
-    cursor_x_vals.append(str(text_x))
-
-    # Top meridian ruler ticks
-    ruler_ticks = "".join(
-        f'<line x1="{x}" y1="22" x2="{x}" y2="{28 if x % 80 == 0 else 25}" stroke="{c["border"]}" stroke-width="1" />'
-        for x in range(40, 821, 20)
-    )
-
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="860" height="312" viewBox="0 0 860 312" fill="none" role="img" aria-label="Cyrus — SOLAR-C Celestial Observatory Banner">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="860" height="252" viewBox="0 0 860 252" fill="none" role="img" aria-label="Cyrus — SOLAR-C">
   <defs>
-    <linearGradient id="heroBg" x1="0" y1="0" x2="860" y2="312" gradientUnits="userSpaceOnUse">
+    <linearGradient id="hBg" x1="0" y1="0" x2="860" y2="252" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="{c['bg']}" />
       <stop offset="100%" stop-color="{c['bg2']}" />
     </linearGradient>
-    <linearGradient id="wordmarkGrad" x1="44" y1="90" x2="360" y2="140" gradientUnits="userSpaceOnUse">
+    <linearGradient id="hWord" x1="48" y1="68" x2="360" y2="122" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="{c['text']}" />
-      <stop offset="55%" stop-color="{c['accent']}" />
+      <stop offset="56%" stop-color="{c['accent']}" />
       <stop offset="100%" stop-color="{c['accent2']}" />
     </linearGradient>
-    <linearGradient id="sunGrad" x1="22" y1="26" x2="100" y2="114" gradientUnits="userSpaceOnUse">
+    <linearGradient id="hSun" x1="22" y1="26" x2="100" y2="114" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="{c['accent']}" />
       <stop offset="56%" stop-color="{c['accent2']}" />
       <stop offset="100%" stop-color="{c['accent3']}" />
     </linearGradient>
-    <linearGradient id="orbitGrad" x1="14" y1="98" x2="126" y2="42" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="{c['accent3']}" stop-opacity="0.16" />
-      <stop offset="50%" stop-color="{c['accent']}" stop-opacity="0.82" />
-      <stop offset="100%" stop-color="{c['accent2']}" stop-opacity="0.22" />
-    </linearGradient>
-    <linearGradient id="horizonStroke" x1="0" y1="0" x2="860" y2="0" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="{c['accent']}" stop-opacity="0" />
-      <stop offset="48%" stop-color="{c['accent']}" stop-opacity="0.55" />
-      <stop offset="78%" stop-color="{c['accent2']}" stop-opacity="0.72" />
-      <stop offset="100%" stop-color="{c['accent']}" stop-opacity="0" />
-    </linearGradient>
-    <radialGradient id="eclipseAura" cx="50%" cy="50%" r="50%">
+    <radialGradient id="hAura" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="{c['accent']}" stop-opacity="{c['glow_op']}" />
-      <stop offset="48%" stop-color="{c['accent2']}" stop-opacity="0.09" />
+      <stop offset="55%" stop-color="{c['accent2']}" stop-opacity="0.06" />
       <stop offset="100%" stop-color="{c['accent']}" stop-opacity="0" />
     </radialGradient>
-    <radialGradient id="horizonGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="{c['accent']}" stop-opacity="0.18" />
-      <stop offset="100%" stop-color="{c['accent']}" stop-opacity="0" />
-    </radialGradient>
-    <clipPath id="heroFrame">
-      <rect x="1" y="1" width="858" height="310" rx="18" />
-    </clipPath>
-    {''.join(clip_defs)}
+    <linearGradient id="hArc" x1="0" y1="0" x2="860" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="{c['accent']}" stop-opacity="0" />
+      <stop offset="55%" stop-color="{c['accent']}" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="{c['accent3']}" stop-opacity="0" />
+    </linearGradient>
+    <clipPath id="hFrame"><rect x="1" y="1" width="858" height="250" rx="18" /></clipPath>
+    <clipPath id="ht0"><rect x="{text_x}" y="166" width="0" height="28"><animate attributeName="width" values="0;0;{w0};{w0};0;0" keyTimes="0;0.01;0.20;0.45;0.50;1" dur="12s" repeatCount="indefinite" /></rect></clipPath>
+    <clipPath id="ht1"><rect x="{text_x}" y="166" width="0" height="28"><animate attributeName="width" values="0;0;{w1};{w1};0;0" keyTimes="0;0.51;0.70;0.94;0.99;1" dur="12s" repeatCount="indefinite" /></rect></clipPath>
   </defs>
-
   <style>
-    @keyframes blinkNeedle {{ 0%, 49% {{ opacity: 1; }} 50%, 100% {{ opacity: 0.12; }} }}
-    @keyframes astrolabeSpin {{ from {{ transform: rotate(0deg); }} to {{ transform: rotate(360deg); }} }}
-    @keyframes starBreath {{ 0%, 100% {{ opacity: 1; transform: scale(1) rotate(0deg); }} 50% {{ opacity: 0.76; transform: scale(0.88) rotate(11deg); }} }}
-    @keyframes softPulse {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.42; }} }}
-    .needle {{ animation: blinkNeedle 0.95s infinite; }}
-    .astrolabe {{ transform-box: fill-box; transform-origin: center; animation: astrolabeSpin 52s linear infinite; }}
-    .star-flare {{ transform-box: fill-box; transform-origin: center; animation: starBreath 3.6s ease-in-out infinite; }}
-    .pulse-soft {{ animation: softPulse 2.6s ease-in-out infinite; }}
+    @keyframes spinA {{ from {{ transform: rotate(0deg); }} to {{ transform: rotate(360deg); }} }}
+    @keyframes starB {{ 0%, 100% {{ opacity: 1; transform: scale(1); }} 50% {{ opacity: 0.72; transform: scale(0.9); }} }}
+    @keyframes blink {{ 0%, 49% {{ opacity: 1; }} 50%, 100% {{ opacity: 0.12; }} }}
+    .astro {{ transform-box: fill-box; transform-origin: center; animation: spinA 56s linear infinite; }}
+    .flare {{ transform-box: fill-box; transform-origin: center; animation: starB 3.8s ease-in-out infinite; }}
+    .cur {{ animation: blink 1s infinite; }}
   </style>
+  <g clip-path="url(#hFrame)">
+    <rect width="860" height="252" fill="url(#hBg)" />
+    <circle cx="696" cy="126" r="160" fill="url(#hAura)" />
+    <path d="M -30 236 Q 430 192 890 236" stroke="url(#hArc)" stroke-width="1.1" fill="none" />
 
-  <g clip-path="url(#heroFrame)">
-    <rect width="860" height="312" fill="url(#heroBg)" />
+    <!-- Minimal Gallery Identity -->
+    <text x="48" y="106" font-family="{FONT_SANS}" font-size="48" font-weight="800" letter-spacing="6" fill="url(#hWord)">{esc(config['monogram_title'])}</text>
+    <text x="50" y="138" font-family="{FONT_MONO}" font-size="13" letter-spacing="1.2" fill="{c['text_muted']}">{esc(config['role'])}</text>
 
-    <!-- Ambient Eclipse Corona & Planetary Horizon Glow -->
-    <circle cx="694" cy="154" r="175" fill="url(#eclipseAura)" />
-    <ellipse cx="640" cy="300" rx="340" ry="70" fill="url(#horizonGlow)" />
-
-    <!-- Subtle Starfield -->
-    {starfield}
-
-    <!-- Sweeping Curved Celestial Horizon Arc -->
-    <path d="M -40 288 Q 430 228 900 288" stroke="url(#horizonStroke)" stroke-width="1.2" fill="none" />
-
-    <!-- Top Astronomical Meridian Ruler -->
-    {ruler_ticks}
-    <text x="44" y="38" font-family="{FONT_MONO}" font-size="12" letter-spacing="1.5" fill="{c['text_dim']}">00° E  ·  HELIOS OBSERVATORY</text>
-    <text x="816" y="38" text-anchor="end" font-family="{FONT_MONO}" font-size="12" letter-spacing="1.2" fill="{c['accent']}"><tspan class="pulse-soft">●</tspan>  SOLAR-C  ·  ONLINE</text>
-    <line x1="44" y1="48" x2="540" y2="48" stroke="{c['hairline']}" stroke-width="1" />
-
-    <!-- Left Editorial Identity Stack -->
-    <text x="44" y="84" font-family="{FONT_MONO}" font-size="12" font-weight="600" letter-spacing="2.4" fill="{c['accent']}">✦  {esc(config['eyebrow'])}</text>
-
-    <!-- Monumental Spaced Wordmark -->
-    <text x="42" y="138" font-family="{FONT_SANS}" font-size="46" font-weight="800" letter-spacing="5" fill="url(#wordmarkGrad)">{esc(config['monogram_title'])}</text>
-
-    <!-- Architectural Handle & Role -->
-    <text x="44" y="168" font-family="{FONT_MONO}" font-size="12.5" letter-spacing="1.4" fill="{c['text_muted']}">{esc(config['handle_label'])}   <tspan fill="{c['accent']}">·</tspan>   <tspan fill="{c['text_soft']}">{esc(config['role'])}</tspan></text>
-
-    <!-- Minimalist Woven-Light Typewriter Strip (Zero Terminal Chrome!) -->
-    <line x1="44" y1="194" x2="44" y2="216" stroke="{c['accent']}" stroke-width="2.5" stroke-linecap="round" />
-    {''.join(slogan_nodes)}
-    <rect class="needle" x="{text_x}" y="197" width="2.5" height="16" rx="1" fill="{c['accent']}">
-      <animate attributeName="x" values="{';'.join(cursor_x_vals)}" keyTimes="{';'.join(cursor_key_times)}" dur="{total_dur:.1f}s" repeatCount="indefinite" />
+    <line x1="50" y1="170" x2="50" y2="190" stroke="{c['accent']}" stroke-width="2.4" stroke-linecap="round" />
+    <g clip-path="url(#ht0)" opacity="0">
+      <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.01;0.49;0.50;1" dur="12s" repeatCount="indefinite" />
+      <text x="{text_x}" y="185" font-family="{FONT_MONO}" font-size="13" fill="{c['text_soft']}">{esc(slogans[0])}</text>
+    </g>
+    <g clip-path="url(#ht1)" opacity="0">
+      <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.50;0.51;0.99;1" dur="12s" repeatCount="indefinite" />
+      <text x="{text_x}" y="185" font-family="{FONT_MONO}" font-size="13" fill="{c['text_soft']}">{esc(slogans[1])}</text>
+    </g>
+    <rect class="cur" x="{text_x}" y="173" width="2.2" height="15" rx="1" fill="{c['accent']}">
+      <animate attributeName="x" values="{text_x};{text_x + w0};{text_x + w0};{text_x};{text_x};{text_x + w1};{text_x + w1};{text_x}" keyTimes="0;0.20;0.45;0.50;0.51;0.70;0.94;1" dur="12s" repeatCount="indefinite" />
     </rect>
 
-    <!-- Right Sculptural SOLAR-C Eclipse Totem + Concentric Astrolabe -->
-    <g transform="translate(612, 72) scale(1.18)">
-      <!-- Rotating degree astrolabe -->
-      <g class="astrolabe">
-        <circle cx="70" cy="70" r="76" stroke="{c['border_gold']}" stroke-width="0.9" stroke-dasharray="14 8 3 8" />
-        {''.join(ticks)}
-      </g>
-      <!-- Secondary fine orbital ring -->
-      <circle cx="70" cy="70" r="61" stroke="{c['hairline']}" stroke-width="0.9" />
-      <!-- Woven Brocade Light Orbits -->
-      <ellipse cx="70" cy="70" rx="58" ry="19" transform="rotate(-28 70 70)" stroke="url(#orbitGrad)" stroke-width="1.6" />
-      <ellipse cx="70" cy="70" rx="53" ry="15" transform="rotate(20 70 70)" stroke="{c['accent3']}" stroke-opacity="0.32" stroke-width="1.1" stroke-dasharray="4 5" />
-      <!-- Sculptural Eclipse Crescent (Cyrus = Sun) -->
-      <path d="{crescent_d}" fill="url(#sunGrad)" />
-      <!-- Inner Brocade Filament -->
-      <path d="M 52 38 A 34 34 0 0 0 52 102" stroke="{c['bg']}" stroke-opacity="0.46" stroke-width="1.8" stroke-linecap="round" />
-      <!-- Shimmering 4-Point Diamond Ring Star -->
-      <g class="star-flare">
+    <!-- Right Sculptural SOLAR-C Totem -->
+    <g transform="translate(618, 48) scale(1.12)">
+      <circle class="astro" cx="70" cy="70" r="74" stroke="{c['accent']}" stroke-opacity="0.28" stroke-width="0.9" stroke-dasharray="14 8 3 8" />
+      <ellipse cx="70" cy="70" rx="58" ry="19" transform="rotate(-28 70 70)" stroke="{c['accent']}" stroke-opacity="0.6" stroke-width="1.4" />
+      <path d="{crescent_d}" fill="url(#hSun)" />
+      <g class="flare">
         <path d="{flare_d}" fill="{c['accent']}" />
-        <circle cx="93.0" cy="35.5" r="3.6" fill="{c['bg']}" />
-        <circle cx="93.0" cy="35.5" r="1.9" fill="{c['accent']}" />
+        <circle cx="93.0" cy="35.5" r="3.4" fill="{c['bg']}" />
+        <circle cx="93.0" cy="35.5" r="1.8" fill="{c['accent']}" />
       </g>
-      <path class="pulse-soft" d="{mini_flare_d}" fill="{c['accent2']}" opacity="0.90" />
+    </g>
+  </g>
+  <rect x="1" y="1" width="858" height="250" rx="18" stroke="{c['border']}" stroke-width="1.2" />
+</svg>
+"""
+
+
+# ==============================================================================
+# EXHIBIT 02.5 // RIN COMPANION CARD & MINIMAL SECTION DIVIDERS (PURE "RIN")
+# ==============================================================================
+def render_companion_svg(mode: str, config: dict[str, Any], rin: dict[str, str]) -> str:
+    c = get_pal(mode, config["palette"])
+    ice = "#6bb8e4" if mode == "dark" else "#0284c7"
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="860" height="172" viewBox="0 0 860 172" fill="none" role="img" aria-label="Rin — Studio Companion">
+  <defs>
+    <linearGradient id="rcBg" x1="0" y1="0" x2="860" y2="172" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="{c['bg']}" />
+      <stop offset="100%" stop-color="{c['bg2']}" />
+    </linearGradient>
+    <linearGradient id="rcTitle" x1="210" y1="50" x2="360" y2="90" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="{c['text']}" />
+      <stop offset="60%" stop-color="{ice}" />
+      <stop offset="100%" stop-color="{c['accent']}" />
+    </linearGradient>
+    <radialGradient id="rcAura" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="{ice}" stop-opacity="0.20" />
+      <stop offset="60%" stop-color="{c['accent']}" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="{ice}" stop-opacity="0" />
+    </radialGradient>
+    <clipPath id="rcFrame"><rect x="1" y="1" width="858" height="170" rx="18" /></clipPath>
+  </defs>
+  <style>
+    @keyframes rFloat {{ 0%, 100% {{ transform: translateY(0px); }} 50% {{ transform: translateY(-3.5px); }} }}
+    @keyframes rOrb {{ from {{ transform: rotate(0deg); }} to {{ transform: rotate(360deg); }} }}
+    .r-flt {{ animation: rFloat 4.6s ease-in-out infinite; }}
+    .r-orb {{ transform-box: fill-box; transform-origin: center; animation: rOrb 54s linear infinite; }}
+  </style>
+  <g clip-path="url(#rcFrame)">
+    <rect width="860" height="172" fill="url(#rcBg)" />
+    <circle cx="104" cy="86" r="88" fill="url(#rcAura)" />
+    <circle class="r-orb" cx="104" cy="86" r="72" stroke="{c['accent']}" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="10 6 2 6" />
+    <g class="r-flt">
+      <image href="{rin.get('mascot', '')}" x="30" y="12" width="148" height="148" />
     </g>
 
-    <!-- Bottom Precision Coordinate Bar -->
-    <line x1="44" y1="268" x2="816" y2="268" stroke="{c['hairline']}" stroke-width="1" />
-    <text x="44" y="290" font-family="{FONT_MONO}" font-size="12" letter-spacing="1.2" fill="{c['text_dim']}">UTC+8  ·  AI AGENT &amp; WEB ARCHITECTURE</text>
-    <text x="816" y="290" text-anchor="end" font-family="{FONT_MONO}" font-size="12" letter-spacing="1.4" fill="{c['text_muted']}">WEAVING SYSTEMS &amp; LIGHT  <tspan fill="{c['accent']}">✦</tspan></text>
+    <text x="216" y="54" font-family="{FONT_MONO}" font-size="11" font-weight="700" letter-spacing="2.4" fill="{ice}">✦  COMPANION</text>
+    <text x="214" y="96" font-family="{FONT_SANS}" font-size="34" font-weight="800" letter-spacing="5" fill="url(#rcTitle)">R I N</text>
 
-    {corner_brackets(14, 14, 832, 284, 12, c['accent'])}
+    <g transform="translate(216, 114)">
+      <rect x="0" y="0" width="82" height="26" rx="13" fill="{c['chip_bg']}" stroke="{c['chip_border']}" />
+      <text x="41" y="17" text-anchor="middle" font-family="{FONT_MONO}" font-size="10.5" font-weight="600" letter-spacing="1" fill="{c['accent']}">STEADY</text>
+      <rect x="92" y="0" width="78" height="26" rx="13" fill="{c['chip_bg']}" stroke="{c['chip_border']}" />
+      <text x="131" y="17" text-anchor="middle" font-family="{FONT_MONO}" font-size="10.5" font-weight="600" letter-spacing="1" fill="{ice}">FOCUS</text>
+      <rect x="180" y="0" width="76" height="26" rx="13" fill="{c['chip_bg']}" stroke="{c['chip_border']}" />
+      <text x="218" y="17" text-anchor="middle" font-family="{FONT_MONO}" font-size="10.5" font-weight="600" letter-spacing="1" fill="{c['text_soft']}">LUCID</text>
+    </g>
+
+    <image href="{rin.get('code', '')}" x="568" y="48" width="76" height="76" />
+    <image href="{rin.get('calm', '')}" x="662" y="48" width="76" height="76" />
+    <image href="{rin.get('done', '')}" x="756" y="48" width="76" height="76" />
   </g>
-  <rect x="1" y="1" width="858" height="310" rx="18" stroke="{c['border']}" stroke-width="1.2" />
+  <rect x="1" y="1" width="858" height="170" rx="18" stroke="{c['border']}" stroke-width="1.2" />
+</svg>
+"""
+
+
+def render_section_divider_svg(mode: str, config: dict[str, Any], label: str, rin_b64: str, line_x1: int) -> str:
+    c = get_pal(mode, config["palette"])
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="860" height="52" viewBox="0 0 860 52" fill="none" role="img" aria-label="{esc(label)}">
+  <line x1="{line_x1}" y1="32" x2="778" y2="32" stroke="{c['hairline']}" stroke-width="1" />
+  <text x="4" y="36" font-family="{FONT_MONO}" font-size="11.5" font-weight="700" letter-spacing="2.2" fill="{c['text_muted']}">✦  {esc(label)}</text>
+  <image href="{rin_b64}" x="794" y="2" width="48" height="48" />
 </svg>
 """
 
@@ -912,47 +867,48 @@ def render_notes_banner_svg(mode: str, config: dict[str, Any]) -> str:
 
 
 # ==============================================================================
-# EXHIBIT 05 // CELESTIAL HORIZON FOOTER WITH MINIATURE SOLAR-C SEAL (860 x 96)
+# EXHIBIT 05 // MINIMAL CELESTIAL HORIZON FOOTER WITH PEEKING RIN (860 x 90)
 # ==============================================================================
-def render_footer_svg(mode: str, config: dict[str, Any]) -> str:
+def render_footer_svg(mode: str, config: dict[str, Any], rin: dict[str, str]) -> str:
     c = get_pal(mode, config["palette"])
     crescent_d, flare_d, _ = build_solar_c_geometry()
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="860" height="96" viewBox="0 0 860 96" fill="none" role="img" aria-label="Cyrus Solar-C Horizon Footer">
+    ice = "#6bb8e4" if mode == "dark" else "#0284c7"
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="860" height="90" viewBox="0 0 860 90" fill="none" role="img" aria-label="Cyrus and Rin Horizon Footer">
   <defs>
-    <linearGradient id="ftBg" x1="0" y1="0" x2="860" y2="96" gradientUnits="userSpaceOnUse">
+    <linearGradient id="ftBg" x1="0" y1="0" x2="860" y2="90" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="{c['bg']}" />
       <stop offset="100%" stop-color="{c['bg2']}" />
     </linearGradient>
     <linearGradient id="ftSun" x1="22" y1="26" x2="100" y2="114" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="{c['accent']}" />
       <stop offset="60%" stop-color="{c['accent2']}" />
-      <stop offset="100%" stop-color="{c['accent3']}" />
+      <stop offset="100%" stop-color="{ice}" />
     </linearGradient>
     <linearGradient id="ftLine" x1="0" y1="0" x2="860" y2="0" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="{c['accent']}" stop-opacity="0" />
-      <stop offset="50%" stop-color="{c['accent']}" stop-opacity="0.55" />
-      <stop offset="100%" stop-color="{c['accent']}" stop-opacity="0" />
+      <stop offset="50%" stop-color="{c['accent']}" stop-opacity="0.48" />
+      <stop offset="100%" stop-color="{ice}" stop-opacity="0" />
     </linearGradient>
-    <clipPath id="ftFrame"><rect x="1" y="1" width="858" height="94" rx="16" /></clipPath>
+    <clipPath id="ftFrame"><rect x="1" y="1" width="858" height="88" rx="16" /></clipPath>
   </defs>
-
+  <style>
+    @keyframes rPeek {{ 0%, 100% {{ transform: translateY(0px); }} 50% {{ transform: translateY(-2.5px); }} }}
+    .r-peek {{ animation: rPeek 4s ease-in-out infinite; }}
+  </style>
   <g clip-path="url(#ftFrame)">
-    <rect width="860" height="96" fill="url(#ftBg)" />
-    <path d="M -20 92 Q 430 48 880 92" stroke="url(#ftLine)" stroke-width="1.2" fill="none" />
-
-    <!-- Miniature SOLAR-C Emblem -->
-    <g transform="translate(26, 20) scale(0.38)">
+    <rect width="860" height="90" fill="url(#ftBg)" />
+    <path d="M -20 84 Q 430 48 880 84" stroke="url(#ftLine)" stroke-width="1.1" fill="none" />
+    <g transform="translate(26, 20) scale(0.35)">
       <path d="{crescent_d}" fill="url(#ftSun)" />
       <path d="{flare_d}" fill="{c['accent']}" />
     </g>
-
-    <text x="90" y="42" font-family="{FONT_SANS}" font-size="14" font-weight="700" fill="{c['text']}">Stay curious. Keep weaving light.</text>
-    <text x="90" y="64" font-family="{FONT_SANS}" font-size="12.5" fill="{c['text_muted']}">从一个具体的问题出发，把想法做出来，再持续打磨。</text>
-
-    <text x="828" y="44" text-anchor="end" font-family="{FONT_MONO}" font-size="12" letter-spacing="1.6" fill="{c['accent']}">✦  SOLAR-C  ·  CYRUS</text>
-    <text x="828" y="64" text-anchor="end" font-family="{FONT_MONO}" font-size="12" fill="{c['text_dim']}">AUTO-SYNCED · ZERO 3RD-PARTY SERVERS</text>
+    <text x="84" y="50" font-family="{FONT_SANS}" font-size="14" font-weight="600" fill="{c['text_soft']}">Stay lucid. Keep weaving light.</text>
+    <text x="738" y="50" text-anchor="end" font-family="{FONT_MONO}" font-size="11.5" font-weight="700" letter-spacing="1.8" fill="{c['accent']}">✦  CYRUS × RIN</text>
+    <g class="r-peek">
+      <image href="{rin.get('lurk', '')}" x="752" y="6" width="84" height="84" />
+    </g>
   </g>
-  <rect x="1" y="1" width="858" height="94" rx="16" stroke="{c['border']}" stroke-width="1.2" />
+  <rect x="1" y="1" width="858" height="88" rx="16" stroke="{c['border']}" stroke-width="1.2" />
 </svg>
 """
 
@@ -991,13 +947,21 @@ def main() -> int:
 
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
+    rin_sprites = load_rin_sprites(out_dir)
 
     outputs: dict[str, str] = {}
     for mode in ("dark", "light"):
         outputs[f"solar-hero-{mode}.svg"] = render_hero_svg(mode, config)
+        outputs[f"solar-companion-{mode}.svg"] = render_companion_svg(mode, config, rin_sprites)
+        outputs[f"solar-div-code-{mode}.svg"] = render_section_divider_svg(
+            mode, config, "TELEMETRY", rin_sprites.get("code", ""), 120
+        )
+        outputs[f"solar-div-works-{mode}.svg"] = render_section_divider_svg(
+            mode, config, "WORKS", rin_sprites.get("done", ""), 94
+        )
         outputs[f"solar-telemetry-{mode}.svg"] = render_telemetry_svg(mode, config, stats, synced_at)
         outputs[f"solar-notes-{mode}.svg"] = render_notes_banner_svg(mode, config)
-        outputs[f"solar-footer-{mode}.svg"] = render_footer_svg(mode, config)
+        outputs[f"solar-footer-{mode}.svg"] = render_footer_svg(mode, config, rin_sprites)
         for pill in config["nav_pills"]:
             outputs[f"solar-pill-{pill['slug']}-{mode}.svg"] = render_nav_pill_svg(mode, config, pill)
         for proj in config["featured_projects"]:

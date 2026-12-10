@@ -1,18 +1,26 @@
-<!-- Cyrus (TangCyrus) · Helios Observatory Profile · Built natively around the SOLAR-C Totem -->
+<!-- Cyrus (TangCyrus) × Rin · SOLAR-C Minimal Profile -->
 
 <div align="center">
 
-<!-- 01 // SOLAR HORIZON MONOLITH HERO (Auto Dark & Light Editorial Parity) -->
+<!-- 01 // SOLAR-C MINIMAL HERO -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/solar-hero-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/solar-hero-light.svg" />
-  <img alt="Cyrus (TangCyrus) — SOLAR-C Celestial Observatory Banner" src="./assets/solar-hero-dark.svg" width="100%" />
+  <img alt="Cyrus (TangCyrus) — SOLAR-C" src="./assets/solar-hero-dark.svg" width="100%" />
 </picture>
 
 <br />
 
-<!-- 02 // CELESTIAL QUICK NAVIGATION -->
+<!-- 02 // QUICK NAVIGATION -->
 <p>
+  <a href="https://tangcyrus.github.io/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/solar-pill-os-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/solar-pill-os-light.svg" />
+      <img alt="Cyrus OS — tangcyrus.github.io" src="./assets/solar-pill-os-dark.svg" height="36" />
+    </picture>
+  </a>
+  &nbsp;&nbsp;
   <a href="https://x.com/CyrusTangcyrus">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="./assets/solar-pill-x-dark.svg" />
@@ -40,17 +48,36 @@
 
 <br />
 
-<!-- 03 // SOLAR TELEMETRY & CRAFT DISCIPLINES (Auto-synced daily via GitHub Actions) -->
+<!-- 03 // RIN COMPANION CARD -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/solar-telemetry-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/solar-telemetry-light.svg" />
-  <img alt="Cyrus Solar Telemetry and Craft Disciplines" src="./assets/solar-telemetry-dark.svg" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/solar-companion-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/solar-companion-light.svg" />
+  <img alt="Rin — Cyrus Studio Companion" src="./assets/solar-companion-dark.svg" width="100%" />
 </picture>
 
 <br />
 
-<!-- 04 // SELECTED WORKS EXHIBITION -->
-<p align="left"><sub><code>✦  SELECTED WORKS  //  01 — 05</code></sub></p>
+<!-- 04 // TELEMETRY & DISCIPLINES (Auto-synced daily via GitHub Actions) -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/solar-div-code-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/solar-div-code-light.svg" />
+  <img alt="Telemetry — Rin" src="./assets/solar-div-code-dark.svg" width="100%" />
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/solar-telemetry-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/solar-telemetry-light.svg" />
+  <img alt="Cyrus Solar Telemetry" src="./assets/solar-telemetry-dark.svg" width="100%" />
+</picture>
+
+<br />
+
+<!-- 05 // SELECTED WORKS -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/solar-div-works-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/solar-div-works-light.svg" />
+  <img alt="Selected Works — Rin" src="./assets/solar-div-works-dark.svg" width="100%" />
+</picture>
 
 <table>
   <tr>
@@ -59,7 +86,7 @@
         <picture>
           <source media="(prefers-color-scheme: dark)" srcset="./assets/solar-work-codetrail-dark.svg" />
           <source media="(prefers-color-scheme: light)" srcset="./assets/solar-work-codetrail-light.svg" />
-          <img alt="CodeTrail — Source-backed code understanding and change impact analysis for coding agents" src="./assets/solar-work-codetrail-dark.svg" width="100%" />
+          <img alt="CodeTrail" src="./assets/solar-work-codetrail-dark.svg" width="100%" />
         </picture>
       </a>
     </td>
@@ -68,7 +95,7 @@
         <picture>
           <source media="(prefers-color-scheme: dark)" srcset="./assets/solar-work-terse-dark.svg" />
           <source media="(prefers-color-scheme: light)" srcset="./assets/solar-work-terse-light.svg" />
-          <img alt="Terse — Reduce code duplication in AI agent development with reusable abstractions and DRY patterns" src="./assets/solar-work-terse-dark.svg" width="100%" />
+          <img alt="Terse" src="./assets/solar-work-terse-dark.svg" width="100%" />
         </picture>
       </a>
     </td>
@@ -79,7 +106,7 @@
         <picture>
           <source media="(prefers-color-scheme: dark)" srcset="./assets/solar-work-hygieia-dark.svg" />
           <source media="(prefers-color-scheme: light)" srcset="./assets/solar-work-hygieia-light.svg" />
-          <img alt="Hygieia / 观己 — Personal dashboard for health, tasks, meals, work and records" src="./assets/solar-work-hygieia-dark.svg" width="100%" />
+          <img alt="Hygieia" src="./assets/solar-work-hygieia-dark.svg" width="100%" />
         </picture>
       </a>
     </td>
@@ -88,7 +115,7 @@
         <picture>
           <source media="(prefers-color-scheme: dark)" srcset="./assets/solar-work-web-preview-dark.svg" />
           <source media="(prefers-color-scheme: light)" srcset="./assets/solar-work-web-preview-light.svg" />
-          <img alt="web-preview-scaling — Browser rendering diagnostics for CSS viewports, fonts, breakpoints and overflow" src="./assets/solar-work-web-preview-dark.svg" width="100%" />
+          <img alt="web-preview-scaling" src="./assets/solar-work-web-preview-dark.svg" width="100%" />
         </picture>
       </a>
     </td>
@@ -99,29 +126,29 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/solar-notes-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./assets/solar-notes-light.svg" />
-    <img alt="Web 开发札记 — Open Engineering Notes" src="./assets/solar-notes-dark.svg" width="100%" />
+    <img alt="Web Engineering Notes" src="./assets/solar-notes-dark.svg" width="100%" />
   </picture>
 </a>
 
 <br />
 <br />
 
-<!-- 05 // SOLAR ORBIT CONTRIBUTION ACTIVITY -->
-<p align="left"><sub><code>✦  SOLAR ORBIT  //  DAILY CONTRIBUTION ACTIVITY</code></sub></p>
+<!-- 06 // ORBIT CONTRIBUTION ACTIVITY -->
+<p align="left"><sub><code>✦  ORBIT</code></sub></p>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/contributions-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/contributions-light.svg" />
-  <img alt="TangCyrus Solar Gold Contribution Snake Animation" src="./assets/contributions-dark.svg" width="100%" />
+  <img alt="TangCyrus Contribution Snake" src="./assets/contributions-dark.svg" width="100%" />
 </picture>
 
 <br />
 
-<!-- 06 // CELESTIAL HORIZON FOOTER -->
+<!-- 07 // CYRUS × RIN HORIZON FOOTER -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/solar-footer-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/solar-footer-light.svg" />
-  <img alt="Cyrus — Stay curious. Keep weaving light." src="./assets/solar-footer-dark.svg" width="100%" />
+  <img alt="Cyrus × Rin" src="./assets/solar-footer-dark.svg" width="100%" />
 </picture>
 
 </div>
