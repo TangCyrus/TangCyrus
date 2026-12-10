@@ -18,7 +18,7 @@
 
     <!-- Subtle Section Header -->
     <text x="36" y="34" font-family="'JetBrains Mono', 'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" font-weight="600" letter-spacing="2" fill="#c26a06">✦  OBSERVATORY TELEMETRY &amp; CRAFT</text>
-    <text x="824" y="34" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" fill="#838a98">SYNCED · 2026-12-10 13:44 UTC+8</text>
+    <text x="824" y="34" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" fill="#838a98">SYNCED · 2026-12-10 22:21 UTC+8</text>
     <line x1="36" y1="46" x2="824" y2="46" stroke="#e6dece" stroke-width="1" />
 
     <!-- 4 Live Metric Monoliths -->
